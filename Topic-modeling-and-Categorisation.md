@@ -1,5 +1,3 @@
-<html><head></head><body><p>Sure! Here's a <strong>clear and structured documentation</strong> comparing <strong>Topic Modeling (Unsupervised)</strong> and <strong>Text Categorization (Supervised)</strong>, aligned with your use case (chatbot intents or customer query classification):</p>
-<hr>
 <h2>🧠 1. Topic Modeling (Unsupervised)</h2>
 Definition: Automatically groups similar text data into topics without using labeled data.
 

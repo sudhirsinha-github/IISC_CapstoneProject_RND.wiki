@@ -107,7 +107,6 @@ Use Case: Use when you want to build an intent detection system (e.g. classify q
 from transformers import DistilBertForSequenceClassification, Trainer, TrainingArguments
 
 model = DistilBertForSequenceClassification.from_pretrained("distilbert-base-uncased", num_labels=4)
-# Dataset prepared with input_ids, attention_mask, and labels
 trainer = Trainer(model=model, args=training_args, train_dataset=dataset)
 trainer.train()
 </code></pre>

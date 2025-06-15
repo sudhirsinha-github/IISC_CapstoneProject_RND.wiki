@@ -112,3 +112,42 @@ print(result)  # [{'label': 'POSITIVE', 'score': 0.9996}]
 <hr>
 <h2>📚 Conclusion</h2>
 <p>For most practical sentiment analysis needs—especially binary classification—<code inline="">distilbert-base-uncased-finetuned-sst-2-english</code> is the best choice due to its speed and accuracy. However, if you have a custom domain, label structure, or need multi-class classification, you should start with <code inline="">distilbert-base-uncased</code> and fine-tune it yourself.</p>
+
+
+
+### code
+
+```js
+
+from transformers import pipeline
+
+# 1. Load the sentiment-analysis pipeline
+# This will automatically download and load the 'distilbert-base-uncased-finetuned-sst-2-english' model
+# along with its tokenizer.
+
+# 2. Prepare your text data (call/conversation snippets)
+texts_to_analyze = [
+    "The customer was very satisfied with the resolution.",
+    "I had a terrible experience and the issue was not fixed.",
+    "The agent was polite but couldn't help me resolve the problem.",
+    "This is a neutral statement.",
+    "Everything worked perfectly,except my last order took more than expected time but eggs were spoiled. I expect quickly delivery.... thank you!",
+]
+
+# 3. Perform sentiment analysis
+results = sentiment_pipeline(texts_to_analyze)
+
+# 4. Print the results
+print("Sentiment Analysis Results:")
+for i, text in enumerate(texts_to_analyze):
+    label = results[i]['label']
+    score = results[i]['score']
+    print(f"  Text: \"{text}\"")
+    print(f"  Sentiment: {label} (Score: {score:.4f})\n")
+
+# Example for a single text
+single_text = "This product is absolutely amazing and exceeded my expectations!"
+single_result = sentiment_pipeline(single_text)
+print(f"Single Text Sentiment: {single_result[0]['label']} (Score: {single_result[0]['score']:.4f})")
+
+``` 

@@ -58,7 +58,6 @@ Use Case: Use when you have large volumes of unstructured text (e.g. customer ch
 <p><strong>🧪 Sample Use Case:</strong></p>
 <pre><code class="language-python">from bertopic import BERTopic
 
-# Input: list of customer queries
 texts = [
     "I need to reset my password",
     "How do I request a refund?",
